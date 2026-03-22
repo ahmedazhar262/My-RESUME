@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mohammad Azharuddin – Software Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --navy:#0B2545; --blue:#1A4A8A; --accent:#C8973A;
+    --light:#EEF4FF; --text:#1C1C2E; --muted:#6B7280;
+    --border:#D1DCF0; --white:#FFFFFF; --bg:#F5F7FA; --green:#0D7B3E;
+  }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes shimmer { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+  @keyframes barGrow { from{width:0} }
+  @keyframes spin    { to{transform:rotate(360deg)} }
+
+  html { font-size:15px; scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; min-height:100vh; }
+
+  .layout { display:grid; grid-template-columns:290px 1fr; min-height:100vh; max-width:1120px; margin:0 auto; box-shadow:0 0 80px rgba(11,37,69,.18); }
+
+  /* SIDEBAR */
+  .sidebar { background:var(--navy); color:var(--white); padding:48px 26px 40px; position:relative; overflow:hidden; }
+  .sidebar::before { content:''; position:absolute; top:-80px; right:-80px; width:250px; height:250px; background:var(--blue); border-radius:50%; opacity:.3; }
+  .sidebar::after  { content:''; position:absolute; bottom:-60px; left:-60px; width:200px; height:200px; background:var(--accent); border-radius:50%; opacity:.1; }
+
+  .avatar-wrap { position:relative; width:96px; height:96px; margin:0 auto 22px; animation:fadeUp .7s ease both; }
+  .avatar { width:96px; height:96px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--blue)); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:2.2rem; font-weight:900; color:#fff; position:relative; z-index:1; border:3px solid rgba(200,151,58,.5); }
+  .avatar-ring { position:absolute; inset:-6px; border-radius:50%; border:2px dashed rgba(200,151,58,.35); animation:spin 18s linear infinite; }
+
+  .s-name { font-family:'Playfair Display',serif; font-size:1.38rem; font-weight:900; text-align:center; line-height:1.2; animation:fadeUp .7s .1s ease both; position:relative; z-index:1; }
+  .s-role { text-align:center; font-size:.72rem; font-weight:600; color:var(--accent); letter-spacing:.09em; text-transform:uppercase; margin:7px 0 26px; animation:fadeUp .7s .2s ease both; position:relative; z-index:1; }
+  .s-divider { height:1px; background:linear-gradient(90deg,transparent,rgba(200,151,58,.45),transparent); margin:16px 0; }
+  .s-block { margin-bottom:24px; position:relative; z-index:1; }
+  .s-label { font-size:.62rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); margin-bottom:10px; }
+
+  .stat-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .stat-pill { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:10px; padding:10px 10px 8px; text-align:center; }
+  .stat-num { font-family:'Playfair Display',serif; font-size:1.3rem; font-weight:900; color:var(--accent); display:block; line-height:1; }
+  .stat-lbl { font-size:.6rem; color:rgba(255,255,255,.6); text-transform:uppercase; letter-spacing:.06em; margin-top:4px; display:block; }
+
+  .contact-item { display:flex; align-items:flex-start; gap:9px; font-size:.78rem; color:rgba(255,255,255,.82); margin-bottom:8px; }
+  .c-icon { width:22px; height:22px; flex-shrink:0; background:rgba(200,151,58,.2); border-radius:5px; display:flex; align-items:center; justify-content:center; font-size:.75rem; }
+
+  .tag-list { display:flex; flex-wrap:wrap; gap:5px; }
+  .tag { font-size:.7rem; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); color:rgba(255,255,255,.84); padding:3px 9px; border-radius:20px; transition:background .2s; }
+  .tag:hover { background:rgba(200,151,58,.25); border-color:var(--accent); }
+
+  .lang-item { margin-bottom:9px; }
+  .lang-name { display:flex; justify-content:space-between; font-size:.78rem; color:rgba(255,255,255,.84); margin-bottom:4px; }
+  .lang-bar-bg { height:3px; background:rgba(255,255,255,.1); border-radius:4px; overflow:hidden; }
+  .lang-bar { height:100%; background:linear-gradient(90deg,var(--accent),#e8b85a); border-radius:4px; animation:barGrow 1.2s ease both; }
+
+  .cert-item { font-size:.76rem; color:rgba(255,255,255,.78); padding:6px 0; border-bottom:1px solid rgba(255,255,255,.07); display:flex; gap:8px; align-items:flex-start; }
+  .cert-item::before { content:'◆'; color:var(--accent); font-size:.52rem; margin-top:3px; flex-shrink:0; }
+
+  /* MAIN */
+  .main { background:var(--white); padding:48px 42px 42px; }
+
+  .m-header { margin-bottom:28px; animation:fadeUp .6s ease both; }
+  .m-name { font-family:'Playfair Display',serif; font-size:2.7rem; font-weight:900; color:var(--navy); line-height:1.05; letter-spacing:-.03em; }
+  .m-name span { background:linear-gradient(120deg,var(--navy),var(--blue),var(--accent)); background-size:200%; -webkit-background-clip:text; -webkit-text-fill-color:transparent; animation:shimmer 5s ease infinite; }
+  .m-tagline { font-size:.88rem; font-weight:300; color:var(--muted); margin-top:7px; }
+  .m-badges { display:flex; gap:7px; flex-wrap:wrap; margin-top:11px; }
+  .badge { padding:4px 13px; border-radius:20px; font-size:.7rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; }
+  .badge-navy { background:var(--navy); color:#fff; }
+  .badge-blue { background:var(--light); color:var(--blue); border:1px solid var(--border); }
+  .badge-gold { background:#FEF3DC; color:#92600A; border:1px solid #f0d08a; }
+
+  /* value banner */
+  .value-banner { background:linear-gradient(135deg,#0B2545 0%,#1A4A8A 100%); border-radius:12px; padding:18px 22px; display:grid; grid-template-columns:1fr 1fr 1fr; gap:1px; margin-bottom:28px; }
+  .vb-item { text-align:center; padding:0 10px; border-right:1px solid rgba(255,255,255,.12); }
+  .vb-item:last-child { border-right:none; }
+  .vb-num { font-family:'Playfair Display',serif; font-size:1.85rem; font-weight:900; color:var(--accent); display:block; line-height:1; }
+  .vb-label { font-size:.7rem; color:rgba(255,255,255,.7); margin-top:5px; display:block; }
+
+  .section { margin-bottom:28px; animation:fadeUp .6s ease both; }
+  .sec-head { display:flex; align-items:center; gap:11px; margin-bottom:15px; }
+  .sec-icon { width:32px; height:32px; flex-shrink:0; background:var(--navy); border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:.95rem; color:var(--accent); }
+  .sec-title { font-family:'Playfair Display',serif; font-size:1.1rem; font-weight:700; color:var(--navy); }
+  .sec-line { flex:1; height:1px; background:linear-gradient(90deg,var(--border),transparent); }
+
+  .summary-text { font-size:.87rem; line-height:1.78; color:#374151; background:var(--light); padding:16px 20px; border-radius:10px; border-left:3px solid var(--accent); }
+
+  .skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+  .skill-card { background:var(--light); border:1px solid var(--border); border-radius:10px; padding:11px 13px; transition:box-shadow .2s; }
+  .skill-card:hover { box-shadow:0 4px 14px rgba(11,37,69,.08); }
+  .skill-card-title { font-size:.67rem; font-weight:700; color:var(--blue); text-transform:uppercase; letter-spacing:.08em; margin-bottom:7px; }
+  .skill-tags { display:flex; flex-wrap:wrap; gap:5px; }
+  .skill-tag { font-size:.7rem; font-weight:500; background:#fff; border:1px solid var(--border); color:var(--text); padding:2px 8px; border-radius:12px; }
+
+  .exp-card { border:1px solid var(--border); border-radius:12px; padding:18px 20px; margin-bottom:12px; position:relative; transition:box-shadow .2s, transform .2s; }
+  .exp-card:hover { box-shadow:0 8px 28px rgba(11,37,69,.1); transform:translateY(-2px); }
+  .exp-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(180deg,var(--accent),var(--blue)); border-radius:3px 0 0 3px; }
+  .exp-top { display:flex; justify-content:space-between; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:3px; }
+  .exp-title  { font-weight:700; font-size:.94rem; color:var(--navy); }
+  .exp-company{ font-size:.8rem; color:var(--blue); font-weight:600; margin-bottom:1px; }
+  .exp-meta   { font-size:.73rem; color:var(--muted); font-style:italic; }
+  .exp-date   { font-size:.7rem; background:var(--light); color:var(--blue); padding:3px 10px; border-radius:20px; font-weight:600; border:1px solid var(--border); white-space:nowrap; }
+
+  /* ACHIEVEMENT BULLETS */
+  .ach-list { margin-top:11px; display:flex; flex-direction:column; gap:8px; }
+  .ach { display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; }
+  .ach-metric { background:var(--navy); color:var(--accent); font-family:'Playfair Display',serif; font-size:.76rem; font-weight:700; padding:3px 9px; border-radius:6px; white-space:nowrap; min-width:54px; text-align:center; }
+  .ach-metric.green { background:#0D7B3E; color:#fff; font-family:'DM Sans',sans-serif; font-weight:700; }
+  .ach-metric.plain { background:var(--light); color:var(--blue); border:1px solid var(--border); font-family:'DM Sans',sans-serif; font-weight:700; }
+  .ach-text { font-size:.83rem; color:#374151; line-height:1.5; padding-top:3px; }
+  .ach-text strong { color:var(--navy); font-weight:700; }
+
+  .edu-card { display:grid; grid-template-columns:auto 1fr; gap:13px; padding:13px 17px; border:1px solid var(--border); border-radius:12px; margin-bottom:10px; align-items:start; transition:box-shadow .2s; }
+  .edu-card:hover { box-shadow:0 6px 22px rgba(11,37,69,.08); }
+  .edu-icon { width:36px; height:36px; background:var(--navy); border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:1rem; color:var(--accent); flex-shrink:0; }
+  .edu-degree { font-weight:700; font-size:.9rem; color:var(--navy); }
+  .edu-school  { font-size:.78rem; color:var(--blue); font-weight:600; }
+  .edu-detail  { font-size:.75rem; color:var(--muted); margin-top:3px; }
+
+  .footer-note { background:linear-gradient(135deg,var(--navy),var(--blue)); color:#fff; border-radius:12px; padding:16px 22px; font-size:.82rem; line-height:1.65; margin-top:8px; }
+  .footer-note strong { color:var(--accent); }
+
+  @media print { body{background:#fff} .layout{box-shadow:none;max-width:100%} .exp-card:hover,.edu-card:hover{transform:none;box-shadow:none} }
+  @media (max-width:780px) { .layout{grid-template-columns:1fr} .main{padding:30px 20px} .skills-grid{grid-template-columns:1fr} .m-name{font-size:2rem} .value-banner{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="avatar-wrap">
+    <div class="avatar">MA</div>
+    <div class="avatar-ring"></div>
+  </div>
+  <div class="s-name">Mohammad<br>Azharuddin</div>
+  <div class="s-role">Software Developer · Cloud · AI</div>
+
+  <div class="s-divider"></div>
+
+  <div class="s-block">
+    <div class="s-label">At a Glance</div>
+    <div class="stat-grid">
+      <div class="stat-pill"><span class="stat-num">2+</span><span class="stat-lbl">Yrs Production</span></div>
+      <div class="stat-pill"><span class="stat-num">30%</span><span class="stat-lbl">Cost Saved</span></div>
+      <div class="stat-pill"><span class="stat-num">40%</span><span class="stat-lbl">DB Speed Gain</span></div>
+      <div class="stat-pill"><span class="stat-num">10K+</span><span class="stat-lbl">Users Served</span></div>
+    </div>
+  </div>
+
+  <div class="s-divider"></div>
+
+  <div class="s-block">
+    <div class="s-label">Contact</div>
+    <div class="contact-item"><span class="c-icon">📍</span><span>Lucknow, India<br><small style="opacity:.65">Open to Relocate · Saudi Arabia</small></span></div>
+    <div class="contact-item"><span class="c-icon">📞</span>+91 8423390337</div>
+    <div class="contact-item"><span class="c-icon">✉</span>ahmedseraj950@gmail.com</div>
+    <div class="contact-item"><span class="c-icon">🔗</span>LinkedIn · HackerRank · GitHub</div>
+  </div>
+
+  <div class="s-divider"></div>
+
+  <div class="s-block">
+    <div class="s-label">Core Stack</div>
+    <div class="tag-list">
+      <span class="tag">Java</span><span class="tag">Python</span><span class="tag">JavaScript</span>
+      <span class="tag">SQL</span><span class="tag">AWS EC2</span><span class="tag">AWS S3</span>
+      <span class="tag">AWS Lambda</span><span class="tag">Docker</span><span class="tag">REST APIs</span>
+      <span class="tag">CI/CD</span><span class="tag">Git</span><span class="tag">Linux</span>
+    </div>
+  </div>
+
+  <div class="s-divider"></div>
+
+  <div class="s-block">
+    <div class="s-label">Languages</div>
+    <div class="lang-item">
+      <div class="lang-name"><span>English</span><span style="font-size:.68rem;opacity:.65">Fluent</span></div>
+      <div class="lang-bar-bg"><div class="lang-bar" style="width:90%"></div></div>
+    </div>
+    <div class="lang-item">
+      <div class="lang-name"><span>Hindi</span><span style="font-size:.68rem;opacity:.65">Native</span></div>
+      <div class="lang-bar-bg"><div class="lang-bar" style="width:98%"></div></div>
+    </div>
+    <div class="lang-item">
+      <div class="lang-name"><span>Urdu</span><span style="font-size:.68rem;opacity:.65">Conversational</span></div>
+      <div class="lang-bar-bg"><div class="lang-bar" style="width:72%"></div></div>
+    </div>
+    <div class="lang-item">
+      <div class="lang-name"><span>Arabic</span><span style="font-size:.68rem;opacity:.65">Basic</span></div>
+      <div class="lang-bar-bg"><div class="lang-bar" style="width:20%"></div></div>
+    </div>
+  </div>
+
+  <div class="s-divider"></div>
+
+  <div class="s-block">
+    <div class="s-label">Certifications</div>
+    <div class="cert-item">Java Programming Masterclass – Udemy</div>
+    <div class="cert-item">Face Recognition with Python – Udemy</div>
+    <div class="cert-item">HackerRank Certified Problem Solver</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="m-header">
+    <div class="m-name"><span>Mohammad Azharuddin</span></div>
+    <div class="m-tagline">Java · AWS · Full-Stack · 2 years shipping production software at scale</div>
+    <div class="m-badges">
+      <span class="badge badge-navy">Software Developer</span>
+      <span class="badge badge-blue">App Developer</span>
+      <span class="badge badge-gold">AWS Cloud</span>
+      <span class="badge badge-blue">Open to Saudi Arabia</span>
+    </div>
+  </div>
+
+  <!-- Impact numbers up top — first thing a recruiter sees -->
+  <div class="value-banner">
+    <div class="vb-item">
+      <span class="vb-num">30%</span>
+      <span class="vb-label">Infrastructure cost reduced via AWS migration</span>
+    </div>
+    <div class="vb-item">
+      <span class="vb-num">40%</span>
+      <span class="vb-label">Faster DB queries via indexing & caching</span>
+    </div>
+    <div class="vb-item">
+      <span class="vb-num">10K+</span>
+      <span class="vb-label">Daily active users on apps I built & shipped</span>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon">💡</div>
+      <div class="sec-title">Who I Am</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="summary-text">
+      Software Developer with <strong>2 years of production experience</strong> at Infoseek Technologies — shipping Java &amp; JavaScript applications used by 10,000+ users daily, cutting cloud costs 30% via AWS migration, and delivering every sprint on time for 2 consecutive years. I write code that <strong>saves money, handles real scale, and ships without excuses</strong>. Now targeting Software Developer roles in Saudi Arabia to help build the digital infrastructure that Vision 2030 demands.
+    </div>
+  </div>
+
+  <!-- Skills -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon">⚙️</div>
+      <div class="sec-title">Technical Skills</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-card-title">Languages</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Java</span><span class="skill-tag">Python</span>
+          <span class="skill-tag">JavaScript</span><span class="skill-tag">C</span><span class="skill-tag">SQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Cloud & DevOps</div>
+        <div class="skill-tags">
+          <span class="skill-tag">AWS EC2</span><span class="skill-tag">AWS S3</span>
+          <span class="skill-tag">AWS Lambda</span><span class="skill-tag">Docker</span>
+          <span class="skill-tag">CI/CD</span><span class="skill-tag">Linux</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Web & APIs</div>
+        <div class="skill-tags">
+          <span class="skill-tag">HTML5</span><span class="skill-tag">CSS3</span>
+          <span class="skill-tag">REST APIs</span><span class="skill-tag">JSON</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">AI & Data</div>
+        <div class="skill-tags">
+          <span class="skill-tag">YOLO</span><span class="skill-tag">Faster R-CNN</span>
+          <span class="skill-tag">OpenCV</span><span class="skill-tag">Data Viz</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag">MySQL</span><span class="skill-tag">NoSQL</span>
+          <span class="skill-tag">Query Optimization</span><span class="skill-tag">Indexing</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-card-title">Process</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Agile/Scrum</span><span class="skill-tag">Git</span>
+          <span class="skill-tag">Code Review</span><span class="skill-tag">Unit Testing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Experience -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon">💼</div>
+      <div class="sec-title">Work Experience</div>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-title">Junior Software Developer</div>
+          <div class="exp-company">Infoseek Technologies Pvt Ltd</div>
+          <div class="exp-meta">Lucknow, Uttar Pradesh</div>
+        </div>
+        <span class="exp-date">Jan 2023 – Dec 2024</span>
+      </div>
+      <div class="ach-list">
+        <div class="ach">
+          <span class="ach-metric">10K+ users</span>
+          <span class="ach-text">Built and shipped <strong>3 production web applications</strong> in Java &amp; JavaScript that scaled to 10,000+ daily active users with <strong>zero critical downtime</strong> in 2 years.</span>
+        </div>
+        <div class="ach">
+          <span class="ach-metric">−30% cost</span>
+          <span class="ach-text">Led migration from on-premise servers to <strong>AWS (EC2, S3, Lambda)</strong> — eliminated over-provisioning and cut the monthly infrastructure bill by 30%.</span>
+        </div>
+        <div class="ach">
+          <span class="ach-metric">+40% speed</span>
+          <span class="ach-text">Diagnosed and rebuilt indexing + caching strategy across SQL/NoSQL databases — average query response time dropped <strong>40%</strong>, cutting user-facing load times noticeably.</span>
+        </div>
+        <div class="ach">
+          <span class="ach-metric plain">0 missed sprints</span>
+          <span class="ach-text">Delivered <strong>every feature across 8+ Agile sprints</strong> on schedule — earned lead developer trust to own peer code reviews within the first 9 months.</span>
+        </div>
+        <div class="ach">
+          <span class="ach-metric green">−87% deploy time</span>
+          <span class="ach-text">Built <strong>Git + Docker CI/CD pipelines</strong> that compressed manual deployment from 2 hours down to <strong>under 15 minutes</strong> per release cycle.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-title">Data Analytics Intern</div>
+          <div class="exp-company">Pantech eLearning Pvt Ltd</div>
+          <div class="exp-meta">Lucknow, Uttar Pradesh</div>
+        </div>
+        <span class="exp-date">July 2023 – Sep 2023</span>
+      </div>
+      <div class="ach-list">
+        <div class="ach">
+          <span class="ach-metric">6 hrs/week saved</span>
+          <span class="ach-text">Delivered <strong>5 BI dashboards</strong> that fully replaced manual weekly reporting — estimated time saving of 6 hours per week across the analytics team.</span>
+        </div>
+        <div class="ach">
+          <span class="ach-metric green">Product impact</span>
+          <span class="ach-text">Surfaced a <strong>critical curriculum gap</strong> via regression analysis on student performance data — finding was adopted into the product roadmap within 3 weeks.</span>
+        </div>
+        <div class="ach">
+          <span class="ach-metric">−80% report time</span>
+          <span class="ach-text">Optimized SQL queries across 3 databases — reduced average report extraction time from <strong>40 minutes to under 8 minutes</strong>.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Projects -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon">🚀</div>
+      <div class="sec-title">Key Projects</div>
+      <div class="sec-line"></div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-title">AI Human Detection & Classification System</div>
+          <div class="exp-company">Python · YOLO v5 · Faster R-CNN · OpenCV</div>
+        </div>
+        <span class="exp-date">July 2022</span>
+      </div>
+      <div class="ach-list">
+        <div class="ach">
+          <span class="ach-metric green">92%+ accuracy</span>
+          <span class="ach-text">Achieved <strong>92%+ detection accuracy</strong> on benchmark test set — matching commercially available surveillance software, using open-source tools only.</span>
+        </div>
+        <div class="ach">
+          <span class="ach-metric">30+ FPS</span>
+          <span class="ach-text">Optimized YOLO + R-CNN inference pipeline to process live video at <strong>30+ frames per second</strong> on standard CPU hardware — no GPU required.</span>
+        </div>
+        <div class="ach">
+          <span class="ach-metric plain">Solo build</span>
+          <span class="ach-text">Delivered <strong>end-to-end</strong>: data pipeline, model training, inference engine, and deployable standalone UI — sole developer, zero external engineering support.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-title">College Maintenance Management System</div>
+          <div class="exp-company">SQL · Data Visualization · Dashboard Development</div>
+        </div>
+        <span class="exp-date">February 2022</span>
+      </div>
+      <div class="ach-list">
+        <div class="ach">
+          <span class="ach-metric">3 depts</span>
+          <span class="ach-text">System adopted across <strong>3 institutional departments</strong> — fully replaced paper-based tracking with a centralized real-time dashboard.</span>
+        </div>
+        <div class="ach">
+          <span class="ach-metric green">−60% resolution time</span>
+          <span class="ach-text">Interactive dashboards cut issue identification and escalation time by an estimated <strong>60%</strong> compared to previous manual workflows.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Education -->
+  <div class="section">
+    <div class="sec-head">
+      <div class="sec-icon">🎓</div>
+      <div class="sec-title">Education</div>
+      <div class="sec-line"></div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">🏛️</div>
+      <div>
+        <div class="edu-degree">B.E. – Information Technology</div>
+        <div class="edu-school">BBD Northern India Institute of Technology, Lucknow, UP</div>
+        <div class="edu-detail">SGPA: 7.0 / 10 &nbsp;|&nbsp; Expected June 2024 &nbsp;|&nbsp; Data Structures · OS · Algorithms · Computer Networks · Software Engineering</div>
+      </div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-icon">📚</div>
+      <div>
+        <div class="edu-degree">Intermediate – Physics, Chemistry &amp; Mathematics</div>
+        <div class="edu-school">DAV Centenary Public School Kabirmath Kandhwara, Siwan, Bihar</div>
+        <div class="edu-detail">July 2018 – February 2020</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <strong>Visa &amp; Relocation:</strong> Available for Saudi Arabia work visa sponsorship. Open to immediate relocation.
+    Motivated to contribute to <strong>Saudi Vision 2030</strong> — I build software that scales, saves money, and ships on time. That's exactly what a growing digital economy needs.
+  </div>
+
+</main>
+</div>
+</body>
+</html>
